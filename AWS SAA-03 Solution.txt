@@ -1045,7 +1045,7 @@ D. Use Amazon CloudFront with the S3 bucket as its origin.
 
 167.A company runs a production application on a fleet of Amazon EC2 instances. The application reads the data from an Amazon SQS queue and processes the messages in parallel. The message volume is unpredictable and often has intermittent traffic. This application should continually process messages without any downtime.
 Which solution meets these requirements MOST cost-effectively? 
-C. Use Reserved Instances for the baseline capacity and use Spot Instances to handle additional capacity.
+D. Use Reserved Instances for the baseline capacity and use On-Demand Instances to handle additional capacity.
 
 168.A security team wants to limit access to specific services or actions in all of the team’s AWS accounts. All accounts belong to a large organization in AWS Organizations. The solution must be scalable and there must be a single point where permissions can be maintained.
 D. Create a service control policy in the root organizational unit to deny access to the services or actions. 
@@ -1130,9 +1130,6 @@ A development team recently created an AWS Lambda function through the console. 
 Which solution will meet these requirements?
 
     A. Configure the Lambda function to run in the VPC with the appropriate security group.
-    B. Set up a VPN connection from AWS to the data center. Route the traffic from the Lambda function through the VPN.
-    C. Update the route tables in the VPC to allow the Lambda function to access the on-premises data center through Direct Connect.
-    D. Create an Elastic IP address. Configure the Lambda function to send traffic through the Elastic IP address without an elastic network interface.
 
 185.A company runs an application using Amazon ECS. The application creates resized versions of an original image and then makes Amazon S3 API calls to store the resized images in Amazon S3.
 How can a solutions architect ensure that the application has permission to access Amazon S3?
@@ -1190,9 +1187,73 @@ B. Deploy the web application to an AWS Elastic Beanstalk environment. Use URL s
 Elastic Beanstalk allows you to perform blue-green deployments, which involve creating a new environment (green) with the updated code, testing it, and then swapping the URLs to direct traffic to the new environment. This enables you to test new features without affecting the production environment.
 -------------------------------------------------------------------------
 
+191] A company has an ordering application that stores customer information in Amazon RDS for MySQL. During regular business hours, employees run one-time queries for reporting purposes. Timeouts are occurring during order processing because the reporting queries are taking a long time to run. The company needs to eliminate the timeouts without preventing employees from performing queries.
 
+What should a solutions architect do to meet these requirements?
 
- 
+A. Create a read replica. Move reporting queries to the read replica.
+
+192] A hospital wants to create digital copies for its large collection of historical written records. The hospital will continue to add hundreds of new documents each day. The hospital’s data team will scan the documents and will upload the documents to the AWS Cloud.
+
+A solutions architect must implement a solution to analyze the documents, extract the medical information, and store the documents so that an application can run SQL queries on the data. The solution must maximize scalability and operational efficiency.
+
+Which combination of steps should the solutions architect take to meet these requirements? (Choose two.)
+
+B. Write the document information to an Amazon S3 bucket. Use Amazon Athena to query the data.
+E. Create an AWS Lambda function that runs when new documents are uploaded. Use Amazon Textract to convert the documents to raw text.  Use Amazon Comprehend Medical to detect and extract relevant medical information from the text.
+
+193] A company is running a batch application on Amazon EC2 instances. The application consists of a backend with multiple Amazon RDS databases.
+
+The application is causing a high number of reads on the databases. A solutions architect must reduce the number of database reads while
+ensuring high availability.
+
+What should the solutions architect do to meet this requirement?
+
+B. Use Amazon ElastiCache for Redis.
+
+194] A company needs to run a critical application on AWS. The company needs to use Amazon EC2 for the application’s database. The database must be highly available and must fail over automatically if a disruptive event occurs.
+
+Which solution will meet these requirements?
+
+A. Launch two EC2 instances, each in a different Availability Zone in the same AWS Region. Install the database on both EC2 instances.
+Configure the EC2 instances as a cluster. Set up database replication.
+
+195] A company’s order system sends requests from clients to Amazon EC2 instances. The EC2 instances process the orders and then store the orders in a database on Amazon RDS. Users report that they must reprocess orders when the system fails. The company wants a resilient solution that can process orders automatically if a system outage occurs.
+
+What should a solutions architect do to meet these requirements?
+
+C. Move the EC2 instances into an Auto Scaling group. Configure the order system to send messages to an Amazon Simple Queue Service (Amazon SQS) queue. Configure the EC2 instances to consume messages from the queue.
+
+196] A company runs an application on a large fleet of Amazon EC2 instances. The application reads and writes entries into an Amazon DynamoDB table. The size of the DynamoDB table continuously grows, but the application needs only data from the last 30 days. The company needs a solution that minimizes cost and development effort.
+
+Which solution meets these requirements?
+
+D. Extend the application to add an attribute that has a value of the current timestamp plus 30 days to each new item that is created in the table. Configure DynamoDB to use the attribute as the TTL attribute.
+
+197] A company has a Microsoft .NET application that runs on an on-premises Windows Server. The application stores data by using an Oracle Database Standard Edition server. The company is planning a migration to AWS and wants to minimize development changes while moving the application. The AWS application environment should be highly available.
+
+Which combination of actions should the company take to meet these requirements? (Choose two.)
+
+B. Rehost the application in AWS Elastic Beanstalk with the .NET platform in a Multi-AZ deployment.
+E. Use AWS Database Migration Service (AWS DMS) to migrate from the Oracle database to Oracle on Amazon RDS in a Multi-AZ deployment.
+
+198] A company runs a containerized application on a Kubernetes cluster in an on-premises data center. The company is using a MongoDB database for data storage. The company wants to migrate some of these environments to AWS, but no code changes or deployment method changes are possible at this time. The company needs a solution that minimizes operational overhead.
+
+Which solution meets these requirements?
+
+D. Use Amazon Elastic Kubernetes Service (Amazon EKS) with AWS Fargate for compute and Amazon DocumentDB (with MongoDB compatibility) for data storage.
+
+199] A telemarketing company is designing its customer call center functionality on AWS. The company needs a solution that provides multiple speaker recognition and generates transcript files. The company wants to query the transcript files to analyze the business patterns. The transcript files must be stored for 7 years for auditing purposes.
+
+Which solution will meet these requirements?
+
+B. Use Amazon Transcribe for multiple speaker recognition. Use Amazon Athena for transcript file analysis.
+
+200] A company hosts its application on AWS. The company uses Amazon Cognito to manage users. When users log in to the application, the application fetches required data from Amazon DynamoDB by using a REST API that is hosted in Amazon API Gateway. The company wants an AWS managed solution that will control access to the REST API to reduce development efforts.
+
+Which solution will meet these requirements with the LEAST operational overhead?
+
+D. Configure an Amazon Cognito user pool authorizer in API Gateway to allow Amazon Cognito to validate each request.
 
 201] A company is developing a marketing communications service that targets mobile app users. The company needs to send its users confirmation messages with Short Message Service (SMS). The users must be able to reply to the SMS messages. The company must store the responses for a year for analysis.
 
@@ -1256,11 +1317,15 @@ C. Create an Amazon EventBridge (Amazon CloudWatch Events) rule for the CreateIm
 Amazon EventBridge (formerly CloudWatch Events) provides a simple and efficient way to respond to events in AWS services. By creating an EventBridge rule specifically for the CreateImage API call, you can easily configure an SNS topic as the target to send alerts when the event is detected.
 --------------------------------------------------------------------------------
 
-207] 
+207] A company owns an asynchronous API that is used to ingest user requests and, based on the request type, dispatch requests to the appropriate microservice for processing. The company is using Amazon API Gateway to deploy the API front end, and an AWS Lambda function that invokes Amazon DynamoDB to store user requests before dispatching them to the processing microservices.
 
+The company provisioned as much DynamoDB throughput as its budget allows, but the company is still experiencing availability issues and is losing user requests.
 
+What should a solutions architect do to address this issue without impacting existing users?
 
+D. Use the Amazon Simple Queue Service (Amazon SQS) queue and Lambda to buffer writes to DynamoDB.
 
+Amazon SQS: Acts as a buffer between API Gateway/Lambda and DynamoDB. The API accepts requests and places them into an SQS queue. A Lambda function processes messages from the queue and writes them to DynamoDB at a rate the database can handle. If DynamoDB temporarily reaches its throughput limit, messages remain safely in SQS until they can be processed.
 
 ----------------------------------------------------------------------------------------
 
@@ -1287,11 +1352,18 @@ By utilizing ElastiCache for session data management, you can store and retrieve
 The use of ElastiCache allows for a distributed and shared data store for session management across multiple instances and Availability Zones.
 ------------------------------------------------------------------------------------------------
 
-210] 
+210] A company offers a food delivery service that is growing rapidly. Because of the growth, the company’s order processing system is experiencing scaling problems during peak traffic hours. The current architecture includes the following:
 
+• A group of Amazon EC2 instances that run in an Amazon EC2 Auto Scaling group to collect orders from the application
+• Another group of EC2 instances that run in an Amazon EC2 Auto Scaling group to fulfill orders
 
+The order collection process occurs quickly, but the order fulfillment process can take longer. Data must not be lost because of a scaling event.
 
+A solutions architect must ensure that the order collection process and the order fulfillment process can both scale properly during peak traffic hours. The solution must optimize utilization of the company’s AWS resources.
 
+Which solution meets these requirements?
+
+D. Provision two Amazon Simple Queue Service (Amazon SQS) queues: one for order collection and another for order fulfillment. Configure the EC2 instances to poll their respective queue. Create a metric based on a backlog per instance calculation. Scale the Auto Scaling groups based on this metric.
 
 ----------------------------------------------------------------------------------------------
 
@@ -1379,7 +1451,16 @@ E. Update the network ACL to allow inbound TCP port 443 from source 0.0.0.0/0 an
 
 Which solution will resolve these issues in the MOST operationally efficient way?
 
+D. Modify the CloudFormation templates. Replace the EC2 instances with R5 EC2 instances. Deploy the Amazon CloudWatch agent on the EC2 instances to generate custom application latency metrics for future capacity planning.
 
+1. The application needs in-memory processing.
+- M5 instances are general-purpose instances.
+- R5 instances are memory-optimized instances.
+- R5 provides more memory relative to CPU capacity, making it better suited to memory-intensive workloads.
+2. The company needs application-level performance metrics.
+- EC2's standard CloudWatch metrics don't include memory utilization by default.
+- The CloudWatch Agent collects additional metrics from inside the EC2 instances.
+- It can collect memory utilization and custom application metrics, including latency.
 
 --------------------------------------------------------------------------------------------------
 
@@ -1425,12 +1506,23 @@ This IAM role should have the necessary permissions to interact with DynamoDB. Y
 By creating a VPC endpoint for DynamoDB, you allow your EKS pods to access DynamoDB directly within the AWS network without traversing the public internet. This enhances security and reduces the risk of exposure.
 ----------------------------------------------------------------------------------------
 
-224] 
+224] A company recently migrated its web application to AWS by rehosting the application on Amazon EC2 instances in a single AWS Region. The company wants to redesign its application architecture to be highly available and fault tolerant. Traffic must reach all running EC2 instances randomly.
 
+Which combination of steps should the company take to meet these requirements? (Choose two.)
 
+C. Create an Amazon Route 53 multivalue answer routing policy.
+E. Launch four EC2 instances: two instances in one Availability Zone and two instances in another Availability Zone.
 
-
-
+Explanation:
+C. Route 53 multivalue answer routing policy
+- Returns multiple healthy IP addresses in response to DNS queries.
+- Traffic is distributed randomly among the returned IP addresses.
+- If an endpoint becomes unhealthy, Route 53 can exclude it from DNS responses.
+E. Launch four EC2 instances across two Availability Zones
+- Two instances in AZ 1.
+- Two instances in AZ 2.
+- If one AZ fails, the other AZ still has two running instances.
+- Distributing instances across AZs provides fault tolerance.
 
 -------------------------------------------------------------------------------------
 
@@ -1518,10 +1610,6 @@ VPC peering allows direct connectivity between two VPCs. This solution enables c
 
 232] A company runs demonstration environments for its customers on Amazon EC2 instances. Each environment is isolated in its own VPC. The company’s operations team needs to be notified when RDP or SSH access to an environment has been established.
 
-B. Configure the EC2 instances with an IAM instance profile that has an IAM role with the AmazonSSMManagedInstanceCore policy attached.
-
-The correct option for notifying the operations team when RDP or SSH access to an environment has been established is:
-
 C. Publish VPC flow logs to Amazon CloudWatch Logs. Create required metric filters. Create an Amazon CloudWatch metric alarm with a notification action for when the alarm is in the ALARM state.
 
 Here's why:
@@ -1556,11 +1644,11 @@ Using AWS KMS to encrypt EBS volumes and Aurora database storage at rest is a go
 Attaching an ACM certificate to the ALB allows you to use HTTPS, which encrypts data in transit between clients and the ALB. This ensures secure communication over the network.
 ----------------------------------------------------------------------------------------------------
 
-235] 
+235] A company is moving its on-premises Oracle database to Amazon Aurora PostgreSQL. The database has several applications that write to the same tables. The applications need to be migrated one by one with a month in between each migration. Management has expressed concerns that the database has a high number of reads and writes. The data must be kept in sync across both databases throughout the migration.
 
+What should a solutions architect recommend?
 
-
-
+C. Use the AWS Schema Conversion Tool with AWS Database Migration Service (AWS DMS) using a memory optimized replication instance. Create a full load plus change data capture (CDC) replication task and a table mapping to select all tables.
 
 ----------------------------------------------------------------------------------------------
 
@@ -1762,10 +1850,13 @@ B. allows multiple versions of objects in the S3 bucket to be stored. This ensur
 D. adds an extra layer of protection against accidental deletion of objects in the bucket. With MFA Delete enabled, a user would need to provide an additional authentication factor to successfully delete objects from the bucket. This helps prevent accidental or unauthorized deletions and provides an extra level of security for critical documents.
 --------------------------------------------------------------------------------
 
-257] 
+257] A company is building a solution that will report Amazon EC2 Auto Scaling events across all the applications in an AWS account. The company needs to use a serverless solution to store the EC2 Auto Scaling status data in Amazon S3. The company then will use the data in Amazon S3 to provide near-real-time updates in a dashboard. The solution must not affect the speed of EC2 instance launches.
 
+How should the company move the data to Amazon S3 to meet these requirements?
 
+A. Use an Amazon CloudWatch metric stream to send the EC2 Auto Scaling status data to Amazon Kinesis Data Firehose. Store the data in Amazon S3.
 
+Important nuance: EC2 Auto Scaling lifecycle events are EventBridge events, not CloudWatch metrics. If the question literally requires every scaling activity status event (rather than metrics), EventBridge would be the more appropriate source. The wording here is technically imprecise, but A is the intended answer among the options.
 
 -------------------------------------------------------------------------------------
 
