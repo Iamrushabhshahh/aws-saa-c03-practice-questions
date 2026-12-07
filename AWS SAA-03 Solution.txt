@@ -3765,7 +3765,9 @@ By applying tags to the relevant data and using tag-based access control, you ca
 
 What should a solutions architect do to accomplish this?
 
-A. Use Amazon S3 with Transfer Acceleration to host the application.
+C. Use Amazon EC2 with Auto Scaling and Amazon CloudFront to host the application.
+
+The application needs compute that can scale, and Amazon S3 can host only static websites, so S3 on its own (options A and B) cannot run it. EC2 with Auto Scaling provides the scalable compute. CloudFront lowers download latency by serving content from edge locations, and it also speeds up uploads (PUT/POST) by carrying them over the AWS network from the nearest edge location. ElastiCache (option D) is an in-memory data cache and does not reduce latency for users around the world.
 
 ----------------------------------------------------------------------------------
 
